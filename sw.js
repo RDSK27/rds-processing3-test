@@ -1,5 +1,5 @@
 /* RDS Processing 3 - Service Worker */
-var CACHE = 'prst3-v32';
+var CACHE = 'prst3-v33';
 var ASSETS = [
   './',
   './index.html',
