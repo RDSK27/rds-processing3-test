@@ -423,7 +423,7 @@ if('serviceWorker' in navigator){
           <button class="start-btn rank-btn" ontouchend="event.stopPropagation();" onclick="showRanking()" aria-label="Ranking"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 13.5v7.5M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 4H4v2a3 3 0 0 0 3 3M17 4h3v2a3 3 0 0 1-3 3"/></svg></button>
         </div>
       </div>
-  <div class="app-ver" style="margin-top:6px;padding-top:0;">v53</div>
+  <div class="app-ver" style="margin-top:6px;padding-top:0;">v54</div>
   <div id="user-name-bar" style="margin-top:8px;">
     <div style="display:flex;width:200px;gap:0;margin:0 auto;">
       <input id="user-ini-input" type="text" maxlength="3" placeholder="INI"
@@ -2336,7 +2336,7 @@ flushPending();
    la lectura completa de Firestore (miles de lecturas por dispositivo) se descarga ese JSON (gratis) y, a partir de su ultima marca, solo se piden a Firestore las
    nuevas (margen 1 h) + escucha en directo. Si el JSON falla y hay copia local no se gastan lecturas completas (reintento en 30 min); sin copia, lectura completa de siempre. */
 var STATIC_BASE=(location.hostname==='localhost'||location.hostname==='127.0.0.1') ? '/rds-rankings-data/data/' : 'https://rdsk27.github.io/rds-rankings-data/data/';
-var STATIC_COLS=['scores_ballcoordination','scores_circuit','scores_gimnasia','scores_lights','scores_memorycards','scores_perception','scores_processing','scores_processing2','scores_rallymemory','scores_reactionkarate','scores_reactiontenis','scores_reactiontrial','scores_squares','scores_reaction_10_normal_press_nosound','scores_reaction_10_normal_press_sound'];
+var STATIC_COLS=['scores_ballcoordination','scores_circuit','scores_gimnasia','scores_lights','scores_memorycards','scores_perception','scores_processing','scores_processing2','scores_processing3','scores_rallymemory','scores_reactionkarate','scores_reactiontenis','scores_reactiontrial','scores_squares','scores_reaction_10_normal_press_nosound','scores_reaction_10_normal_press_sound'];
 function mkInc(COL,TSF,KEY,STRIP){
   var HAS_JSON=STATIC_COLS.indexOf(COL)>=0, WEEK=7*864e5, AGE=HAS_JSON?12*36e5:WEEK, MARGIN=(HAS_JSON?1:6)*36e5, c={docs:{},full:0,ts:0}, loaded=false;
   function load(){ if(loaded) return; loaded=true; try{ var o=JSON.parse(localStorage.getItem(KEY)||'null'); if(o&&o.docs&&typeof o.docs==='object') c=o; }catch(e){} }
